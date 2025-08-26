@@ -1,0 +1,16 @@
+const http=require('http');
+http.createServer((req,res)=>{
+    let route=req.url;
+    if(route=="/home"){
+        res.end("home")
+    }
+    else if(route=="/about"){
+        res.end("about")
+    }
+    else if(route=="/contact"){
+        res.end("contact")
+    }
+    else{
+        res.end("not found")
+    }
+}).listen(8000);
