@@ -74,6 +74,22 @@ app.get('/getStudentByQuery',async(req,res)=>{
     catch(error){
         res.status(500).send("Error fetching students");
     }
+});
+app.put('/updateStudent',async(req,res)=>{
+    const {roll_no,name,age,department}=req.body;
+    try{
+        const updatedStudent=await Student.findOneAndUpdate(
+            {roll_no},
+            {name,age,department},
+            {new:true}
+        );
+        if(updatedStudent){
+            res.send("Student Updated");
+        }else{
+            res.status(404).send("Student not found");
+        }
+    }catch(error){
+        res.send("error updating student")
+    }
 })
-
 app.listen(3000);
